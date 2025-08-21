@@ -8,18 +8,53 @@
       margin: 0;
       height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       background: #111;
+      font-family: sans-serif;
+      color: #eee;
     }
     .grak-container {
       width: 80%;
       max-width: 600px;
-      height: 80%;
+      height: 70%;
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 0 20px rgba(0,0,0,0.5);
       background: white;
+      margin-bottom: 20px;
+    }
+    .dictionary {
+      width: 80%;
+      max-width: 600px;
+      height: 20%;
+      overflow-y: auto;
+      background: #222;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      font-size: 14px;
+    }
+    textarea {
+      width: 100%;
+      height: 60px;
+      border: none;
+      border-radius: 6px;
+      padding: 8px;
+      resize: none;
+    }
+    button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
     }
   </style>
 </head>
@@ -29,5 +64,27 @@
       src="https://cdn.jotfor.ms/agent/embedjs/0198cde5b381707ab723b78e9ab03b8c34fe/embed.js?skipWelcome=1&maximizable=1">
     </script>
   </div>
+
+  <div class="dictionary" id="dictionaryBox">
+    <strong>Dictionary / Training Data:</strong>
+    <ul id="dictionaryList"></ul>
+    <textarea id="newEntry" placeholder="Add new text..."></textarea>
+    <button onclick="addEntry()">Add</button>
+  </div>
+
+  <script>
+    const dictionaryList = document.getElementById('dictionaryList');
+    const newEntry = document.getElementById('newEntry');
+
+    function addEntry() {
+      const text = newEntry.value.trim();
+      if (text) {
+        const li = document.createElement('li');
+        li.textContent = text;
+        dictionaryList.appendChild(li);
+        newEntry.value = '';
+      }
+    }
+  </script>
 </body>
 </html>
